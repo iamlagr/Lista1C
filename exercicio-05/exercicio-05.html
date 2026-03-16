@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Divisão de Lucros</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 { color: #4a436a; margin-top: 0; text-align: center; font-weight: 800; }
+        label { display: block; margin-top: 1.2rem; color: #718096; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        input {
+            width: 100%;
+            padding: 0.9rem;
+            margin-top: 0.4rem;
+            border: 2px solid #edf2f7;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        input:focus { border-color: #9f7aea; box-shadow: 0 0 0 3px rgba(159, 122, 234, 0.2); }
+        button {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 2rem;
+            background-color: #805ad5;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        button:hover { background-color: #6b46c1; transform: translateY(-2px); }
+        button:active { transform: translateY(0); }
+        #resultado {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #faf5ff;
+            border-radius: 12px;
+            display: none;
+            border: 1px solid #e9d8fd;
+            animation: slideUp 0.4s ease-out;
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .res-item { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+        .res-label { color: #718096; font-size: 0.9rem; }
+        .res-value { color: #2d3748; font-weight: 700; }
+        .highlight { font-size: 1.3rem; color: #553c9a; border-top: 2px solid #e9d8fd; pt: 1rem; margin-top: 0.5rem; padding-top: 0.5rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Divisão de Lucros</h2>
+    
+    <label for="lucroTotal">Lucro Total Mensal (R$):</label>
+    <input type="number" id="lucroTotal" step="0.01" placeholder="Ex: 9000.00">
+
+    <label for="qtdSocios">Quantidade de Sócios:</label>
+    <input type="number" id="qtdSocios" value="3" min="1" placeholder="Padrão é 3">
+
+    <button id="btnCalcular">Calcular Divisão</button>
+
+    <div id="resultado">
+        <div class="res-item">
+            <span class="res-label">Lucro Total:</span>
+            <span class="res-value">R$ <span id="valLucro"></span></span>
+        </div>
+        <div class="res-item">
+            <span class="res-label">Sócios:</span>
+            <span class="res-value"><span id="valSocios"></span></span>
+        </div>
+        <div class="res-item highlight">
+            <span class="res-label" style="color: #553c9a">Cada sócio recebe:</span>
+            <span class="res-value">R$ <span id="valCada"></span></span>
+        </div>
+    </div>
+</div>
+
+<script src="exercicio-05.js"></script>
+
+<script>
+    document.getElementById('btnCalcular').onclick = function() {
+        const lucro = parseFloat(document.getElementById('lucroTotal').value);
+        const socios = parseInt(document.getElementById('qtdSocios').value);
+        
+        if (!isNaN(lucro) && !isNaN(socios) && socios > 0) {
+            // Chama a função do arquivo exercicio-05.js
+            const dados = dividirLucro(lucro, socios);
+            
+            document.getElementById('valLucro').innerText = dados.lucroTotal.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+            document.getElementById('valSocios').innerText = dados.quantidadeSocios;
+            document.getElementById('valCada').innerText = dados.valorPorSocio.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+            
+            document.getElementById('resultado').style.display = 'block';
+        } else {
+            alert("Por favor, insira valores válidos.");
+        }
+    };
+</script>
+
+</body>
+</html>

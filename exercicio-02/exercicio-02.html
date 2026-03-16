@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversão de Moeda</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 { color: #333; margin-top: 0; }
+        label { display: block; margin-top: 1rem; color: #666; }
+        input {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.25rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            margin-top: 1.5rem;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover { background-color: #218838; }
+        #resultado {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            display: none;
+        }
+        .res-item { margin-bottom: 0.5rem; }
+        .res-item strong { color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Conversão de Moeda</h2>
+    
+    <label for="valorUSD">Valor em Dólar (USD):</label>
+    <input type="number" id="valorUSD" step="0.01" placeholder="Ex: 50.00">
+
+    <label for="cotacao">Cotação do Dólar (BRL):</label>
+    <input type="number" id="cotacao" step="0.01" placeholder="Ex: 5.20">
+
+    <button id="btnConverter">Converter para Real</button>
+
+    <div id="resultado">
+        <div class="res-item"><strong>Valor USD:</strong> $ <span id="resUSD"></span></div>
+        <div class="res-item"><strong>Cotação:</strong> R$ <span id="resCotacao"></span></div>
+        <div class="res-item"><strong>Valor em BRL:</strong> R$ <span id="resBRL"></span></div>
+    </div>
+</div>
+
+<script src="exercicio-02.js"></script>
+
+<script>
+    document.getElementById('btnConverter').onclick = function() {
+        const usd = parseFloat(document.getElementById('valorUSD').value);
+        const cot = parseFloat(document.getElementById('cotacao').value);
+        
+        if (!isNaN(usd) && !isNaN(cot)) {
+            // Chama a função que está no arquivo exercicio-02.js
+            const dados = converterMoeda(usd, cot);
+            
+            document.getElementById('resUSD').innerText = dados.valorUSD.toFixed(2);
+            document.getElementById('resCotacao').innerText = dados.cotacao.toFixed(2);
+            document.getElementById('resBRL').innerText = dados.valorBRL.toFixed(2);
+            
+            document.getElementById('resultado').style.display = 'block';
+        } else {
+            alert("Por favor, preencha os valores corretamente.");
+        }
+    };
+</script>
+
+</body>
+</html>
