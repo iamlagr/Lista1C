@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Velocidade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <h2>Monitor de Entregas</h2>
+        
+        <label>Distância Percorrida (km):</label>
+        <input type="number" id="distancia" placeholder="Ex: 120">
+
+        <label>Tempo Gasto:</label>
+        <div style="display: flex; gap: 5px;">
+            <input type="number" id="tempo" placeholder="Ex: 2" style="flex: 2;">
+            <select id="unidade" style="flex: 1;">
+                <option value="h">Horas</option>
+                <option value="min">Minutos</option>
+            </select>
+        </div>
+
+        <button onclick="processarCalculo()">Calcular Velocidade</button>
+
+        <div id="resultado" class="display">
+            Aguardando dados da rota...
+        </div>
+    </div>
+
+    <script src="exercicio-10.js"></script>
+</body>
+<style>
+    body {
+    font-family: 'Verdana', sans-serif;
+    background-color: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 320px;
+    border-left: 6px solid #8e44ad;
+}
+
+h2 { color: #8e44ad; text-align: center; margin-bottom: 20px; }
+
+label { display: block; margin-bottom: 8px; font-size: 0.85rem; color: #555; }
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+input { width: 100%; }
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #8e44ad;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover { background-color: #7d3c98; }
+
+.display {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    color: #333;
+    line-height: 1.5;
+}
+</style>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Consumo de Combustível</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <h2>Calculadora de Consumo</h2>
+        
+        <label>Distância Percorrida (km):</label>
+        <input type="number" id="distancia" placeholder="Ex: 300">
+
+        <label>Combustível Gasto (L):</label>
+        <input type="number" id="litros" placeholder="Ex: 25">
+
+        <hr>
+        <label>Combustível p/ Estimativa (Opcional):</label>
+        <input type="number" id="extra" placeholder="Ex: 10">
+
+        <button onclick="realizarCalculoWeb()">Calcular Desempenho</button>
+
+        <div id="resultado" class="output">
+            O resultado aparecerá aqui...
+        </div>
+    </div>
+
+    <script src="exercicio-07.js"></script>
+</body>
+<style>
+    body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #e0e7ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    width: 320px;
+}
+
+h2 { color: #1e3a8a; text-align: center; margin-top: 0; }
+
+label { display: block; margin: 10px 0 5px; font-size: 0.9rem; color: #4b5563; }
+
+input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover { background-color: #2563eb; }
+
+.output {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8fafc;
+    border-left: 4px solid #3b82f6;
+    font-size: 0.95rem;
+    color: #1e293b;
+    min-height: 60px;
+}
+
+hr { border: 0; border-top: 1px solid #f1f5f9; margin: 15px 0; }
+</style>
+</html>
