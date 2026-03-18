@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cálculo de Imposto</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 { color: #2d3748; margin-top: 0; text-align: center; }
+        label { display: block; margin-top: 1.2rem; color: #4a5568; font-weight: 600; }
+        input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-top: 0.4rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: #667eea; }
+        button {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 1.8rem;
+            background-color: #7051b6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+        button:hover { background-color: #7e6896; }
+        button:active { transform: scale(0.98); }
+        #resultado {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #f7fafc;
+            border-left: 5px solid #667eea;
+            border-radius: 4px;
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .res-item { margin-bottom: 0.6rem; color: #4a5568; }
+        .res-item strong { color: #2d3748; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Cálculo de Imposto</h2>
+    
+    <label for="precoOriginal">Preço do Produto (R$):</label>
+    <input type="number" id="precoOriginal" step="0.01" placeholder="Ex: 200.00">
+
+    <button id="btnCalcular">Calcular Valor Final</button>
+
+    <div id="resultado">
+        <div class="res-item"><strong>Preço Base:</strong> R$ <span id="resOriginal"></span></div>
+        <div class="res-item"><strong>Imposto:</strong> <span id="resPercent"></span>%</div>
+        <div class="res-item"><strong>Valor Imposto:</strong> R$ <span id="resValorImp"></span></div>
+        <div class="res-item"><strong>Preço Final:</strong> R$ <span id="resFinal"></span></div>
+    </div>
+</div>
+
+<script src="exercicio-03.js"></script>
+
+<script>
+    document.getElementById('btnCalcular').onclick = function() {
+        const preco = parseFloat(document.getElementById('precoOriginal').value);
+        
+        if (!isNaN(preco)) {
+            const dados = calcularImposto(preco);
+            
+            document.getElementById('resOriginal').innerText = dados.precoOriginal.toFixed(2);
+            document.getElementById('resPercent').innerText = (dados.percentualImposto * 100).toFixed(0);
+            document.getElementById('resValorImp').innerText = dados.valorImposto.toFixed(2);
+            document.getElementById('resFinal').innerText = dados.precoFinal.toFixed(2);
+            
+            document.getElementById('resultado').style.display = 'block';
+        } else {
+            alert("Informe um preço válido.");
+        }
+    };
+</script>
+
+</body>
+</html>
